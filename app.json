@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "Ambas Foods Attendance",
+    "slug": "ambas-foods-attendance",
+    "scheme": "ambasfoods",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B6E4F"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ambasfoods.attendance",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Ambas Foods needs your location to verify you are checking in/out from an approved office location.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Ambas Foods needs your location to verify office geofence attendance.",
+        "NSCameraUsageDescription": "Ambas Foods uses the camera for selfie verification during check-in and for QR code attendance.",
+        "NSFaceIDUsageDescription": "Ambas Foods uses Face ID for secure biometric login."
+      }
+    },
+    "android": {
+      "package": "com.ambasfoods.attendance",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B6E4F"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
+    },
+    "plugins": [
+      "expo-location",
+      "expo-camera",
+      "expo-local-authentication",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#0B6E4F"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+      }
+    }
+  }
+}

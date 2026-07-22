@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function ownsEmployeeId(employeeId) {
+      return isSignedIn() &&
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.employeeId == employeeId;
+    }
+
+    // profile-photos/{uid}.jpg
+    match /profile-photos/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() &&
+        (fileName == request.auth.uid + '.jpg') || isAdmin();
+    }
+
+    // attendance-selfies/{employeeId}/{date}-{timestamp}.jpg
+    match /attendance-selfies/{employeeId}/{fileName} {
+      allow read: if isAdmin() || ownsEmployeeId(employeeId);
+      allow write: if ownsEmployeeId(employeeId) &&
+        request.resource.size < 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+    }
+
+    // leave-attachments/{employeeId}/{leaveRequestId}/{fileName}
+    match /leave-attachments/{employeeId}/{leaveRequestId}/{fileName} {
+      allow read: if isAdmin() || ownsEmployeeId(employeeId);
+      allow write: if ownsEmployeeId(employeeId) && request.resource.size < 10 * 1024 * 1024;
+    }
+  }
+}
